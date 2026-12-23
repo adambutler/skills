@@ -1,44 +1,28 @@
 # Skills
 
-Agent skills I use day to day, packaged to install in Claude Code, Codex, Copilot, Cursor and other agents.
+Agent skills I use day to day. They're plain `SKILL.md` folders, shared here as a public repo rather than a plugin marketplace - take what's useful.
 
 ## 📦 Install
 
-Pick one route per agent. Installing twice gives you every skill twice.
-
-**Claude Code**
+**All skills, kept up to date** - clone and symlink them into `~/.claude/skills` and `~/.agents/skills`:
 
 ```bash
-claude plugin marketplace add adambutler/skills
-claude plugin install adambutler-skills@adambutler
+git clone https://github.com/adambutler/skills.git
+cd skills && scripts/link-skills.sh
 ```
 
-**Codex**
+Pull to update. The symlinks mean changes show up straight away.
+
+**One skill** - copy its folder into your agent's skills directory, e.g.:
 
 ```bash
-codex plugin marketplace add adambutler/skills
-codex plugin add adambutler-skills@adambutler
+cp -r skills/tldr ~/.claude/skills/
 ```
 
-**GitHub Copilot CLI**
+**Other agents (Cursor, OpenCode, Codex...)** - [skills.sh](https://skills.sh) installs straight from this repo:
 
 ```bash
-copilot plugin marketplace add adambutler/skills
-copilot plugin install adambutler-skills@adambutler
-```
-
-**Gemini CLI**
-
-```bash
-gemini skills install https://github.com/adambutler/skills.git --path skills
-```
-
-**Anything else (Cursor, OpenCode, Windsurf, Amp...)** - via [skills.sh](https://skills.sh)
-
-```bash
-npx skills@latest add adambutler/skills            # all skills
-npx skills@latest add adambutler/skills --skill=tldr  # one skill
-npx skills@latest update                           # update
+npx skills@latest add adambutler/skills --skill=tldr
 ```
 
 ## 🧰 Skills
@@ -57,6 +41,4 @@ npx skills@latest update                           # update
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter.
 2. Add a row to the table above.
-3. Bump `version` in `.claude-plugin/plugin.json` - plugin installs only update when it changes.
-
-To use skills from this repo locally while editing, run `scripts/link-skills.sh`. It symlinks each skill into `~/.claude/skills` and `~/.agents/skills`.
+3. Run `scripts/link-skills.sh` to link it locally.
